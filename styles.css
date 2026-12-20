@@ -140,6 +140,13 @@ h1 {
   letter-spacing: -.035em;
 }
 
+.travel-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 .count {
   color: var(--muted);
   background: white;
@@ -167,7 +174,8 @@ h1 {
 }
 
 .list-panel {
-  max-height: calc(100vh - 180px);
+  height: calc(100vh - 180px);
+  min-height: 520px;
   overflow: auto;
   padding: 8px;
 }
@@ -218,6 +226,7 @@ h1 {
 
 .place-name:hover { color: var(--green); }
 
+.place-note,
 .place-description {
   margin: 4px 0 0;
   color: var(--muted);
@@ -285,7 +294,7 @@ h1 {
 
 @media (max-width: 980px) {
   .content-grid { grid-template-columns: 1fr; }
-  .list-panel { max-height: none; }
+  .list-panel { height: auto; }
   .map-panel { position: relative; top: 0; height: 520px; order: -1; }
   .topbar-inner { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
   .brand span:last-child { display: none; }
@@ -300,5 +309,6 @@ h1 {
   .count { display: none; }
   .place-card { grid-template-columns: 38px minmax(0,1fr); }
   .place-actions { grid-column: 2; flex-direction: row; align-items: center; }
+  .list-panel { min-height: 420px; }
   .map-panel { height: 420px; min-height: 420px; }
 }

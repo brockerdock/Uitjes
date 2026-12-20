@@ -19,7 +19,11 @@
   </header>
   <main class="page-shell">
     <div class="hero">
-      <div><p class="eyebrow">Musea &amp; bezienswaardigheden</p><h1>Bezoekjes</h1></div>
+      <div>
+        <p class="eyebrow">Musea &amp; bezienswaardigheden</p>
+        <h1>Bezoekjes</h1>
+        <p class="travel-note">De tijden zijn geschatte reistijden vanaf thuis.</p>
+      </div>
       <span class="count" id="count"></span>
     </div>
     <div class="content-grid">
@@ -31,6 +35,5 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
-  <script>document.getElementById("count").textContent = (SITE_DATA.bezoekjes || []).length + " plekken";</script>
 </body>
 </html>

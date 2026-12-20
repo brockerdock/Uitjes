@@ -5,16 +5,16 @@ const SITE_DATA = {
       "description": "Duitse keuken",
       "travel": "5min",
       "url": "https://maps.app.goo.gl/mTXQie4K3MkLdKKs6",
-      "lat": 48.3234,
-      "lng": 11.7341
+      "lat": 48.30924448364656,
+      "lng": 11.741564362282833
     },
     {
       "name": "Lookout Café",
       "description": "Uitzicht naar surfers",
       "travel": "10min",
       "url": "https://maps.app.goo.gl/rumCc5Rx3yRR9qvs5",
-      "lat": 48.3485,
-      "lng": 11.5731
+      "lat": 48.33237460156759,
+      "lng": 11.733012165870303
     },
     {
       "name": "Bräustüberl Weihenstephan",
@@ -79,6 +79,14 @@ const SITE_DATA = {
       "url": "https://www.nana-muenchen.de/",
       "lat": 48.1342,
       "lng": 11.5776
+    },
+    {
+      "name": "Cafélina",
+      "description": "Gezellig veganistisch café met huisgemaakt gebak.",
+      "travel": "20min",
+      "url": "https://www.cafelina.de/",
+      "lat": 48.400637255831754,
+      "lng": 11.744102586506846
     }
   ],
   "activiteiten": [
@@ -188,7 +196,7 @@ const SITE_DATA = {
     },
     {
       "name": "Proeverij Markthall",
-      "description": null,
+      "description": "Rondleidingen alleen van maart tot oktober.",
       "travel": "40min",
       "url": "https://www.muenchen.travel/angebote/buchen/fuehrung-durch-die-grossmarkthalle#/",
       "lat": 48.1351,
@@ -233,6 +241,30 @@ const SITE_DATA = {
       "url": "http://www.boulderwelt-muenchen-ost.de/",
       "lat": 48.1262946557568,
       "lng": 11.61104430002108
+    },
+    {
+      "name": "Vliegveld visitor park",
+      "description": null,
+      "travel": "15min",
+      "url": "https://www.munich-airport.com/visitors-park-262040",
+      "lat": 48.35521821883928,
+      "lng": 11.771973650082373
+    },
+    {
+      "name": "rondvaartboot op het Starnberger meer",
+      "description": "Vaart alleen van maart tot oktober.",
+      "travel": "50min",
+      "url": "https://www.seenschifffahrt.de/de/starnberger-see/besucher-information",
+      "lat": 47.99811778086111,
+      "lng": 11.342088807552534
+    },
+    {
+      "name": "Der Flaucher",
+      "description": "Wandelen langs de Isar, met grindbanken en een houten brug.",
+      "travel": "40min",
+      "url": "https://www.muenchen.de/freizeit/flaucher-flauchersteg",
+      "lat": 48.108898156419244,
+      "lng": 11.556272494761078
     }
   ],
   "bezoekjes": [
@@ -419,6 +451,14 @@ const SITE_DATA = {
       "url": "https://www.residenz-muenchen.de/",
       "lat": 48.14209024685595,
       "lng": 11.579251160540016
+    },
+    {
+      "name": "Fuggermuseum Augsburg",
+      "description": "Museum over de handelsfamilies Fugger en Welser.",
+      "travel": "1h",
+      "url": "https://www.fugger-und-welser-museum.de/",
+      "lat": 48.38760792149684,
+      "lng": 10.899551416111352
     }
   ]
 };

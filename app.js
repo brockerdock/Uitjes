@@ -11,6 +11,7 @@
       title: { eten: "Eten", activiteiten: "Activiteiten", bezoekjes: "Bezoekjes" },
       count: "plekken",
       website: "Website",
+      travelNote: "De tijden zijn geschatte reistijden vanaf thuis.",
       brand: "Leuke dingen rond Freising"
     },
     de: {
@@ -20,6 +21,7 @@
       title: { eten: "Essen", activiteiten: "Aktivitäten", bezoekjes: "Besichtigungen" },
       count: "Orte",
       website: "Webseite",
+      travelNote: "Die Zeiten sind geschätzte Fahrtzeiten von zu Hause.",
       brand: "Schöne Orte rund um Freising"
     }
   };
@@ -53,6 +55,8 @@
     "Brouwerij rondleiding": "Brauereiführung",
     "Boulderen": "Bouldern",
     "Boulderwelt München Ost": "Boulderwelt München Ost",
+    "Vliegveld visitor park": "Besucherpark Flughafen München",
+    "rondvaartboot op het Starnberger meer": "Schifffahrt auf dem Starnberger See",
     "rondvaartboot op het Chiemmeer": "Schifffahrt auf dem Chiemsee",
     "BMW Wereld": "BMW Welt",
     "BMW Museum": "BMW Museum",
@@ -86,7 +90,61 @@
     "Op een eiland in de Isar rivier": "auf einer Insel in der Isar",
     "Bayerisches Essen": "Bayerische Küche",
     "Englischer Garten": "Englischer Garten",
-    "israelisch restaurant": "Israelisches Restaurant"
+    "israelisch restaurant": "Israelisches Restaurant",
+    "Rondleidingen alleen van maart tot oktober.": "Führungen nur von März bis Oktober.",
+    "Vaart alleen van maart tot oktober.": "Fährt nur von März bis Oktober.",
+    "Wandelen langs de Isar, met grindbanken en een houten brug.": "Spaziergang an der Isar mit Kiesbänken und Holzsteg.",
+    "Gezellig veganistisch café met huisgemaakt gebak.": "Gemütliches veganes Café mit hausgemachtem Kuchen.",
+    "Museum over de handelsfamilies Fugger en Welser.": "Museum über die Kaufmannsfamilien Fugger und Welser."
+  };
+
+  const addedDescriptions = {
+    "Bräustüberl Weihenstephan": ["Beiers brouwhuis, bekend als geboorteplaats van obazda.", "Bayerisches Bräustüberl, bekannt als Geburtsstätte des Obazda."],
+    "Hofbräuhaus Freising": ["Brouwhuis met Beiers bier en gerechten.", "Brauhaus mit bayerischem Bier und Küche."],
+    "Vietnames Restaurant in Freising": ["Aziatische fusionkeuken in het centrum van Freising.", "Asiatische Fusionsküche im Zentrum von Freising."],
+    "Kerstmarkt vliegveld": ["Wintermarkt tussen de luchthaventerminals.", "Wintermarkt zwischen den Flughafenterminals."],
+    "Surftown": ["Surfen op kunstmatige golven in Hallbergmoos.", "Surfen auf künstlichen Wellen in Hallbergmoos."],
+    "Therme Erding": ["Grootste zwembad van Duitsland.", "Deutschlands größtes Schwimmbad."],
+    "Weihenstephan browerei rondleiding": ["Brouwerijbezoek met uitleg en bierproeverij.", "Brauereibesichtigung mit Führung und Bierprobe."],
+    "Wandeling Jochberg": ["Bergwandeling met uitzicht op de Walchensee.", "Bergwanderung mit Blick auf den Walchensee."],
+    "Wandeling Blomberg": ["Wandelen op de Blomberg bij Bad Tölz.", "Wandern am Blomberg bei Bad Tölz."],
+    "De Partnachklamm (Garmisch-Paartenkirchen)": ["Wandel door een kloof langs de Partnach.", "Wanderung durch die Klamm entlang der Partnach."],
+    "Tegernsee": ["Alpenmeer met wandelingen en dorpjes aan het water.", "Alpensee mit Spazierwegen und Orten am Wasser."],
+    "rondvaartboot op het Tegernmeer": ["Boottocht langs de oevers van de Tegernsee.", "Schifffahrt entlang der Ufer des Tegernsees."],
+    "Zomerrodelbaan of Slee": ["Rodelplezier op de Blomberg.", "Rodelspaß am Blomberg."],
+    "Skiegebied Lenggries": ["Skiën en snowboarden op het Brauneck.", "Skifahren und Snowboarden am Brauneck."],
+    "Zugspitze (Top van Duitsland)": ["Bergpanorama en gletsjer boven Garmisch.", "Bergpanorama und Gletscher oberhalb von Garmisch."],
+    "Kristalltherme": ["Thermaalbad aan de Kochelsee met uitzicht op de Alpen.", "Thermalbad am Kochelsee mit Blick auf die Alpen."],
+    "sightseeing Bus-tocht door München": ["Stadstour langs bezienswaardigheden van München.", "Stadtrundfahrt zu Münchens Sehenswürdigkeiten."],
+    "Brouwerij rondleiding": ["Ontdek de Erdinger-brouwerij met bierproeverij.", "Die Erdinger Brauerei mit Bierprobe entdecken."],
+    "Boulderen": ["Klimmen zonder touw in het klimcentrum Freising.", "Bouldern im Kletterzentrum Freising."],
+    "rondvaartboot op het Chiemmeer": ["Boottocht over de Chiemsee en langs de eilanden.", "Schifffahrt über den Chiemsee und zu den Inseln."],
+    "Boulderwelt München Ost": ["Indoor boulderen in München-Oost.", "Indoor-Bouldern in München-Ost."],
+    "Vliegveld visitor park": ["Vliegtuigen kijken vanaf de bezoekersheuvel.", "Flugzeuge vom Besucherhügel aus beobachten."],
+    "BMW Wereld": ["BMW-voertuigen en tentoonstellingen bij het Olympiapark.", "BMW-Fahrzeuge und Ausstellungen am Olympiapark."],
+    "BMW Museum": ["De geschiedenis van BMW op twee en vier wielen.", "BMW-Geschichte auf zwei und vier Rädern."],
+    "Motorwelt München": ["Historische en bijzondere auto's in een voormalige treinhal.", "Historische und besondere Autos in einer ehemaligen Lokhalle."],
+    "Deutsches Museum": ["Museum over natuurwetenschap en techniek op de Museumsinsel.", "Museum für Naturwissenschaft und Technik auf der Museumsinsel."],
+    "Domberg Freising": ["Kathedraal en historische gebouwen op de Domberg.", "Dom und historische Gebäude auf dem Freisinger Domberg."],
+    "Musea in München": ["Een overzicht van musea in München.", "Eine Übersicht über Münchens Museen."],
+    "Kerstmarkten in München": ["Een overzicht van kerstmarkten in de stad.", "Eine Übersicht der Weihnachtsmärkte in der Stadt."],
+    "Slot Neuschwanstein": ["Sprookjesachtig kasteel van koning Ludwig II.", "Märchenschloss von König Ludwig II."],
+    "Slot Hohenschwangau": ["Koninklijk kasteel boven de Alpsee.", "Königliches Schloss oberhalb des Alpsees."],
+    "Stadion van Bayern München met Museum": ["Voetbalstadion met rondleidingen en FC Bayern Museum.", "Fußballstadion mit Führungen und FC Bayern Museum."],
+    "Olympiapark": ["Olympisch park met meer en wandelpaden.", "Olympiapark mit See und Spazierwegen."],
+    "Olympiatoren München": ["Uitzichttoren met panorama over München.", "Aussichtsturm mit Panoramablick über München."],
+    "Audi Forum Ingolstadt": ["Audi-museum en mogelijkheden voor fabrieksrondleidingen.", "Audi-Museum und Möglichkeiten für Werksführungen."],
+    "Flugwerft Schleißheim": ["Luchtvaartmuseum met vliegtuigen en motoren.", "Luftfahrtmuseum mit Flugzeugen und Triebwerken."],
+    "Flugwerft Schleissheim": ["Luchtvaartmuseum met vliegtuigen en motoren.", "Luftfahrtmuseum mit Flugzeugen und Triebwerken."],
+    "Münchner Dom (Frauenkirche)": ["Gotische kathedraal met kenmerkende tweelingtorens.", "Gotische Kathedrale mit markanten Zwillingstürmen."],
+    "Slot Nymphenburg": ["Barok paleis met uitgestrekt paleispark.", "Barockschloss mit weitläufigem Schlosspark."],
+    "Synagoge": ["De Ohel-Jakob-synagoge aan de Sankt-Jakobs-Platz.", "Die Ohel-Jakob-Synagoge am Sankt-Jakobs-Platz."],
+    "KZ Dachau herdenking": ["Herdenkingsplaats op het voormalige concentratiekamp.", "Gedenkstätte auf dem Gelände des ehemaligen Konzentrationslagers."],
+    "MTU Museum (Maar 3 dagen geopend per jaar)": ["Museum over vliegtuigmotoren en de geschiedenis van MTU.", "Museum für Flugtriebwerke und MTU-Geschichte."],
+    "Slot Herrenchiemsee": ["Paleis van Ludwig II op een eiland in de Chiemsee.", "Schloss Ludwigs II. auf einer Insel im Chiemsee."],
+    "Formula 1 tentoonstelling": ["Racewagens, verhalen en interactieve Formule 1-exposities.", "Rennwagen, Geschichten und interaktive Formel-1-Exponate."],
+    "Viktualienmarkt": ["Historische levensmiddelenmarkt in het centrum van München.", "Historischer Lebensmittelmarkt in der Münchner Innenstadt."],
+    "Münchner Residenz": ["Voormalig koninklijk paleis met museum en schatkamer.", "Ehemaliges Königsschloss mit Museum und Schatzkammer."]
   };
 
   const list = document.querySelector("#place-list");
@@ -112,6 +170,7 @@
       <div class="place-number">${String(index + 1).padStart(2, "0")}</div>
       <div>
         <button class="place-name" type="button"></button>
+        <p class="place-note"></p>
         <p class="place-description"></p>
       </div>
       <div class="place-actions">
@@ -196,6 +255,7 @@
     if (eyebrow) eyebrow.textContent = t.eyebrow[page];
     if (heading) heading.textContent = t.title[page];
     if (count) count.textContent = items.length + " " + t.count;
+    document.querySelector(".travel-note").textContent = t.travelNote;
 
     document.querySelectorAll(".language-switch button").forEach((button) => {
       button.classList.toggle("active", button.dataset.language === code);
@@ -204,13 +264,24 @@
     items.forEach((item, index) => {
       const card = cards[index];
       const name = code === "de" && germanNames[item.name] ? germanNames[item.name] : item.name;
-      card.querySelector(".place-name").textContent = name;
+      const notes = [];
+      const displayName = item.name === "Münchner Dom (Frauenkirche)"
+        ? name
+        : name.replace(/\s*\(([^()]*)\)/g, (_, note) => {
+            notes.push(note.trim());
+            return "";
+          }).trim();
+      card.querySelector(".place-name").textContent = displayName;
+      const noteElement = card.querySelector(".place-note");
+      noteElement.textContent = notes.join(" · ");
+      noteElement.hidden = notes.length === 0;
 
       const descriptionElement = card.querySelector(".place-description");
-      if (item.description) {
-        descriptionElement.textContent = code === "de" && germanDescriptions[item.description]
-          ? germanDescriptions[item.description]
-          : item.description;
+      const description = item.description
+        ? (code === "de" && germanDescriptions[item.description] ? germanDescriptions[item.description] : item.description)
+        : addedDescriptions[item.name]?.[code === "de" ? 1 : 0];
+      if (description) {
+        descriptionElement.textContent = description;
         descriptionElement.hidden = false;
       } else {
         descriptionElement.hidden = true;
@@ -221,7 +292,11 @@
 
       const marker = markerByIndex[index];
       if (marker) {
-        marker.setPopupContent(`<strong>${name}</strong><br>${item.travel || ""}`);
+        const popup = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = displayName;
+        popup.append(title, document.createElement("br"), item.travel || "");
+        marker.setPopupContent(popup);
       }
     });
 
