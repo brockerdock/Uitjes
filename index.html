@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leuke dingen rond Freising</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="eten">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">LF</span><span>Leuke dingen rond Freising</span></a>
+      <nav class="nav" aria-label="Hoofdnavigatie">
+        <a class="active" href="index.html">Eten</a>
+        <a href="activiteiten.html">Activiteiten</a>
+        <a href="bezoekjes.html">Bezoekjes</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Lokaal &amp; dichtbij</p>
+        <h1>Eten</h1>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="content-grid">
+      <section class="list-panel" id="place-list" aria-label="Restaurants en eetgelegenheden"></section>
+      <section class="map-panel" aria-label="Kaart">
+        <div id="map"></div>
+      </section>
+    </div>
+  </main>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>document.getElementById("count").textContent = (SITE_DATA.eten || []).length + " plekken";</script>
+</body>
+</html>
