@@ -10,7 +10,7 @@ const SITE_DATA = {
     },
     {
       "name": "Lookout Café",
-      "description": "Uitzicht naar surfers",
+      "description": "Uitzicht op surfers",
       "travel": "10min",
       "url": "https://maps.app.goo.gl/rumCc5Rx3yRR9qvs5",
       "lat": 48.33237460156759,
@@ -42,7 +42,7 @@ const SITE_DATA = {
     },
     {
       "name": "Wallberg Panorama-Restaurant",
-      "description": "op een berg bereikbaar met kabelbaan",
+      "description": "Op een berg, bereikbaar met de kabelbaan",
       "travel": "1:20h",
       "url": "https://www.tegernsee.com/en/a-wallberg-panorama-restaurant",
       "lat": 47.6669,
@@ -50,7 +50,7 @@ const SITE_DATA = {
     },
     {
       "name": "Frau im Mond",
-      "description": "Op een eiland in de Isar rivier",
+      "description": "Op een eiland in de rivier de Isar",
       "travel": "40min",
       "url": "https://www.deutsches-museum.de/museumsinsel/besuch/besuch-planen/gastronomie/frau-im-mond",
       "lat": 48.1299,
@@ -58,7 +58,7 @@ const SITE_DATA = {
     },
     {
       "name": "Gasthaus Weinbauer",
-      "description": "Bayerisches Essen",
+      "description": "Beierse keuken",
       "travel": "30min",
       "url": "https://weinbauer-muenchen.de/",
       "lat": 48.1621,
@@ -74,7 +74,7 @@ const SITE_DATA = {
     },
     {
       "name": "Nana",
-      "description": "israelisch restaurant",
+      "description": "Israëlisch restaurant",
       "travel": "40min",
       "url": "https://www.nana-muenchen.de/",
       "lat": 48.1342,
@@ -87,6 +87,38 @@ const SITE_DATA = {
       "url": "https://www.cafelina.de/",
       "lat": 48.400637255831754,
       "lng": 11.744102586506846
+    },
+    {
+      "name": "Stadt Cafe Lindenkeller",
+      "description": "Stadscafé met ontbijt, huisgemaakt gebak en ijs.",
+      "travel": "20min",
+      "url": "https://www.lindenkeller-freising.de/lokale/stadtcafe/",
+      "lat": 48.397601540015664,
+      "lng": 11.73768916147066
+    },
+    {
+      "name": "Augustiner Garching",
+      "description": "Beiers restaurant in Garching.",
+      "travel": "20min",
+      "url": "http://www.garchinger-augustiner.com/",
+      "lat": 48.25040018522589,
+      "lng": 11.653462925396772
+    },
+    {
+      "name": "Orangerie Freising",
+      "description": "Café met mediterrane gerechten tussen citrusbomen.",
+      "travel": "20min",
+      "url": "https://www.orangerie-cafe.de/",
+      "lat": 48.40319585001479,
+      "lng": 11.729623792835538
+    },
+    {
+      "name": "Chois Hotpot & Lounge",
+      "description": "Chinese hotpot om zelf aan tafel te bereiden.",
+      "travel": "45min",
+      "url": "https://www.in-muenchen.de/gastro/asiatisch/chois-hotpot",
+      "lat": 48.126332682135406,
+      "lng": 11.556523352166728
     }
   ],
   "activiteiten": [
@@ -265,6 +297,30 @@ const SITE_DATA = {
       "url": "https://www.muenchen.de/freizeit/flaucher-flauchersteg",
       "lat": 48.108898156419244,
       "lng": 11.556272494761078
+    },
+    {
+      "name": "Schaatsen in Freising",
+      "description": "Schaatsen in de ijshal van Freising.",
+      "travel": "20min",
+      "url": "https://www.tourismus-kreis-freising.de/attraktionen/eishalle-freising-2b541d980e",
+      "lat": 48.39996280411469,
+      "lng": 11.75393584074629
+    },
+    {
+      "name": "Schaatsen in de Olympiapark",
+      "description": "Vrij schaatsen in de SAP Garden in het Olympiapark.",
+      "travel": "40min",
+      "url": "https://www.in-muenchen.de/locations/sap-garden.html",
+      "lat": 48.170087864380385,
+      "lng": 11.540901383062538
+    },
+    {
+      "name": "Schaatsen in de Oostpark",
+      "description": "Schaatsen in de buitenlucht bij het Ostpark.",
+      "travel": "40min",
+      "url": "https://www.muenchen.de/freizeit/eislaufstadien/eis-und-funsportzentrum-ost",
+      "lat": 48.11227338770757,
+      "lng": 11.632592685851524
     }
   ],
   "bezoekjes": [
@@ -295,7 +351,7 @@ const SITE_DATA = {
     {
       "name": "Deutsches Museum",
       "description": null,
-      "travel": "1h",
+      "travel": "45min",
       "url": "https://www.deutsches-museum.de/",
       "lat": 48.1299,
       "lng": 11.5833
@@ -459,6 +515,30 @@ const SITE_DATA = {
       "url": "https://www.fugger-und-welser-museum.de/",
       "lat": 48.38760792149684,
       "lng": 10.899551416111352
+    },
+    {
+      "name": "Harman winkel",
+      "description": "JBL- en Harman-audioapparatuur uitproberen in München.",
+      "travel": "50min",
+      "url": "https://jbl-store-munich.com/",
+      "lat": 48.13517910930745,
+      "lng": 11.568645995399988
+    },
+    {
+      "name": "Slot Schleißheim",
+      "description": "Barok paleiscomplex met een uitgestrekte slottuin.",
+      "travel": "25min",
+      "url": "https://www.schloss.bayern.de/englisch/palace/objects/schl_ns.htm",
+      "lat": 48.24885,
+      "lng": 11.56093
+    },
+    {
+      "name": "Weihenstephaner Gärten",
+      "description": "Proeftuinen in Freising; de Sichtungsgarten is seizoensgebonden geopend.",
+      "travel": "20min",
+      "url": "https://www.hswt.de/forschung/forschungseinrichtungen/weihenstephaner-gaerten",
+      "lat": 48.40197,
+      "lng": 11.730057
     }
   ]
 };

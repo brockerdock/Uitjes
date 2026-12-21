@@ -1,13 +1,19 @@
 (function () {
   const page = document.body.dataset.page;
   const items = SITE_DATA[page] || [];
-  let language = localStorage.getItem("site-language") || "nl";
+  const urlLanguage = new URLSearchParams(location.search).get("lang");
+  const storedLanguage = localStorage.getItem("site-language");
+  const supported = (code) => code === "nl" || code === "de";
+  const browserLanguage = navigator.language.toLowerCase().split("-")[0];
+  let language = supported(urlLanguage) ? urlLanguage
+    : supported(storedLanguage) ? storedLanguage
+    : supported(browserLanguage) ? browserLanguage : "nl";
 
   const translations = {
     nl: {
       nav: ["Eten", "Activiteiten", "Bezoekjes"],
       paths: ["index.html", "activiteiten.html", "bezoekjes.html"],
-      eyebrow: { eten: "Lokaal & dichtbij", activiteiten: "Iets leuks doen", bezoekjes: "Musea & bezienswaardigheden" },
+      eyebrow: { eten: "Lokaal en in de omgeving", activiteiten: "Iets leuks doen", bezoekjes: "Musea & bezienswaardigheden" },
       title: { eten: "Eten", activiteiten: "Activiteiten", bezoekjes: "Bezoekjes" },
       count: "plekken",
       website: "Website",
@@ -17,7 +23,7 @@
     de: {
       nav: ["Essen", "Aktivitäten", "Besichtigungen"],
       paths: ["index.html", "activiteiten.html", "bezoekjes.html"],
-      eyebrow: { eten: "Lokal & in der Nähe", activiteiten: "Etwas Schönes erleben", bezoekjes: "Museen & Sehenswürdigkeiten" },
+      eyebrow: { eten: "Lokal und in der Umgebung", activiteiten: "Etwas Schönes erleben", bezoekjes: "Museen & Sehenswürdigkeiten" },
       title: { eten: "Essen", activiteiten: "Aktivitäten", bezoekjes: "Besichtigungen" },
       count: "Orte",
       website: "Webseite",
@@ -58,6 +64,11 @@
     "Vliegveld visitor park": "Besucherpark Flughafen München",
     "rondvaartboot op het Starnberger meer": "Schifffahrt auf dem Starnberger See",
     "rondvaartboot op het Chiemmeer": "Schifffahrt auf dem Chiemsee",
+    "Schaatsen in Freising": "Eislaufen in Freising",
+    "Schaatsen in de Olympiapark": "Eislaufen im Olympiapark",
+    "Schaatsen in de Oostpark": "Eislaufen am Ostpark",
+    "Harman winkel": "Harman Geschäft",
+    "Slot Schleißheim": "Schloss Schleißheim",
     "BMW Wereld": "BMW Welt",
     "BMW Museum": "BMW Museum",
     "Motorworld München": "Motorworld München",
@@ -85,17 +96,27 @@
 
   const germanDescriptions = {
     "Duitse keuken": "Deutsche Küche",
-    "Uitzicht naar surfers": "Blick auf Surfer",
-    "op een berg bereikbaar met kabelbaan": "auf einem Berg, erreichbar mit der Seilbahn",
-    "Op een eiland in de Isar rivier": "auf einer Insel in der Isar",
-    "Bayerisches Essen": "Bayerische Küche",
+    "Uitzicht op surfers": "Blick auf Surfer",
+    "Op een berg, bereikbaar met de kabelbaan": "Auf einem Berg, erreichbar mit der Seilbahn",
+    "Op een eiland in de rivier de Isar": "Auf einer Insel in der Isar",
+    "Beierse keuken": "Bayerische Küche",
     "Englischer Garten": "Englischer Garten",
-    "israelisch restaurant": "Israelisches Restaurant",
+    "Israëlisch restaurant": "Israelisches Restaurant",
     "Rondleidingen alleen van maart tot oktober.": "Führungen nur von März bis Oktober.",
     "Vaart alleen van maart tot oktober.": "Fährt nur von März bis Oktober.",
     "Wandelen langs de Isar, met grindbanken en een houten brug.": "Spaziergang an der Isar mit Kiesbänken und Holzsteg.",
     "Gezellig veganistisch café met huisgemaakt gebak.": "Gemütliches veganes Café mit hausgemachtem Kuchen.",
-    "Museum over de handelsfamilies Fugger en Welser.": "Museum über die Kaufmannsfamilien Fugger und Welser."
+    "Museum over de handelsfamilies Fugger en Welser.": "Museum über die Kaufmannsfamilien Fugger und Welser.",
+    "Stadscafé met ontbijt, huisgemaakt gebak en ijs.": "Stadtcafé mit Frühstück, hausgemachtem Kuchen und Eis.",
+    "Beiers restaurant in Garching.": "Bayerisches Restaurant in Garching.",
+    "Café met mediterrane gerechten tussen citrusbomen.": "Café mit mediterranen Gerichten zwischen Zitrusbäumen.",
+    "Schaatsen in de ijshal van Freising.": "Eislaufen in der Freisinger Eishalle.",
+    "Vrij schaatsen in de SAP Garden in het Olympiapark.": "Öffentlicher Eislauf im SAP Garden im Olympiapark.",
+    "Schaatsen in de buitenlucht bij het Ostpark.": "Eislaufen unter freiem Himmel am Ostpark.",
+    "JBL- en Harman-audioapparatuur uitproberen in München.": "JBL- und Harman-Audiogeräte in München ausprobieren.",
+    "Chinese hotpot om zelf aan tafel te bereiden.": "Chinesischer Hotpot zum Selbstgaren am Tisch.",
+    "Barok paleiscomplex met een uitgestrekte slottuin.": "Barocke Schlossanlage mit weitläufigem Schlossgarten.",
+    "Proeftuinen in Freising; de Sichtungsgarten is seizoensgebonden geopend.": "Versuchsgärten in Freising; der Sichtungsgarten ist saisonal geöffnet."
   };
 
   const addedDescriptions = {
@@ -109,7 +130,7 @@
     "Wandeling Jochberg": ["Bergwandeling met uitzicht op de Walchensee.", "Bergwanderung mit Blick auf den Walchensee."],
     "Wandeling Blomberg": ["Wandelen op de Blomberg bij Bad Tölz.", "Wandern am Blomberg bei Bad Tölz."],
     "De Partnachklamm (Garmisch-Paartenkirchen)": ["Wandel door een kloof langs de Partnach.", "Wanderung durch die Klamm entlang der Partnach."],
-    "Tegernsee": ["Alpenmeer met wandelingen en dorpjes aan het water.", "Alpensee mit Spazierwegen und Orten am Wasser."],
+    "Tegernsee": ["Alpenmeer met wandelpaden en dorpjes aan het water.", "Alpensee mit Spazierwegen und Orten am Wasser."],
     "rondvaartboot op het Tegernmeer": ["Boottocht langs de oevers van de Tegernsee.", "Schifffahrt entlang der Ufer des Tegernsees."],
     "Zomerrodelbaan of Slee": ["Rodelplezier op de Blomberg.", "Rodelspaß am Blomberg."],
     "Skiegebied Lenggries": ["Skiën en snowboarden op het Brauneck.", "Skifahren und Snowboarden am Brauneck."],
@@ -130,7 +151,7 @@
     "Kerstmarkten in München": ["Een overzicht van kerstmarkten in de stad.", "Eine Übersicht der Weihnachtsmärkte in der Stadt."],
     "Slot Neuschwanstein": ["Sprookjesachtig kasteel van koning Ludwig II.", "Märchenschloss von König Ludwig II."],
     "Slot Hohenschwangau": ["Koninklijk kasteel boven de Alpsee.", "Königliches Schloss oberhalb des Alpsees."],
-    "Stadion van Bayern München met Museum": ["Voetbalstadion met rondleidingen en FC Bayern Museum.", "Fußballstadion mit Führungen und FC Bayern Museum."],
+    "Stadion van Bayern München met Museum": ["Voetbalstadion met rondleidingen en het FC Bayern Museum.", "Fußballstadion mit Führungen und FC Bayern Museum."],
     "Olympiapark": ["Olympisch park met meer en wandelpaden.", "Olympiapark mit See und Spazierwegen."],
     "Olympiatoren München": ["Uitzichttoren met panorama over München.", "Aussichtsturm mit Panoramablick über München."],
     "Audi Forum Ingolstadt": ["Audi-museum en mogelijkheden voor fabrieksrondleidingen.", "Audi-Museum und Möglichkeiten für Werksführungen."],
@@ -228,7 +249,19 @@
       button.type = "button";
       button.dataset.language = code;
       button.textContent = code.toUpperCase();
-      button.addEventListener("click", () => setLanguage(code));
+      button.addEventListener("click", () => {
+        localStorage.setItem("site-language", code);
+        const url = new URL(location.href);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.set("lang", code);
+          if (location.protocol === "file:") {
+            location.href = url.href;
+            return;
+          }
+          history.replaceState(null, "", url);
+        }
+        setLanguage(code);
+      });
       wrapper.appendChild(button);
     });
 
@@ -237,16 +270,18 @@
 
   function setLanguage(code) {
     language = code;
-    localStorage.setItem("site-language", code);
     const t = translations[code];
     document.documentElement.lang = code;
 
-    const brand = document.querySelector(".brand span:last-child");
+    const languageQuery = supported(new URLSearchParams(location.search).get("lang")) ? `?lang=${code}` : "";
+    const brandLink = document.querySelector(".brand");
+    const brand = brandLink?.querySelector("span:last-child");
     if (brand) brand.textContent = t.brand;
+    if (brandLink) brandLink.href = t.paths[0] + languageQuery;
 
     document.querySelectorAll(".nav a").forEach((anchor, index) => {
       anchor.textContent = t.nav[index];
-      anchor.href = t.paths[index];
+      anchor.href = t.paths[index] + languageQuery;
     });
 
     const eyebrow = document.querySelector(".eyebrow");
