@@ -377,7 +377,7 @@
   setLanguage(language);
 
   if (bounds.length) {
-    map.fitBounds(bounds, { padding: [28, 28], maxZoom: 11 });
+    map.fitBounds(bounds, { padding: [10, 10] });
   } else {
     map.setView([48.15, 11.58], 8);
   }
