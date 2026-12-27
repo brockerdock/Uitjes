@@ -17,8 +17,9 @@
       title: { eten: "Eten", activiteiten: "Activiteiten", bezoekjes: "Bezoekjes" },
       count: "plekken",
       website: "Website",
+      navigation: "Kies een pagina",
       travelNote: "De tijden zijn geschatte reistijden vanaf thuis.",
-      brand: "Leuke dingen rond Freising"
+      brand: "Leuke dingen rond Hallbergmoos"
     },
     de: {
       nav: ["Essen", "Aktivitäten", "Besichtigungen"],
@@ -27,8 +28,9 @@
       title: { eten: "Essen", activiteiten: "Aktivitäten", bezoekjes: "Besichtigungen" },
       count: "Orte",
       website: "Webseite",
+      navigation: "Seite wählen",
       travelNote: "Die Zeiten sind geschätzte Fahrtzeiten von zu Hause.",
-      brand: "Schöne Orte rund um Freising"
+      brand: "Schöne Orte rund um Hallbergmoos"
     }
   };
 
@@ -109,6 +111,10 @@
     "Museum over de handelsfamilies Fugger en Welser.": "Museum über die Kaufmannsfamilien Fugger und Welser.",
     "Stadscafé met ontbijt, huisgemaakt gebak en ijs.": "Stadtcafé mit Frühstück, hausgemachtem Kuchen und Eis.",
     "Beiers restaurant in Garching.": "Bayerisches Restaurant in Garching.",
+    "Beiers eethuis met bier en traditionele gerechten.": "Bayerisches Wirtshaus mit Bier und traditionellen Gerichten.",
+    "Thaise keuken met open keuken en avondmarktsfeer.": "Thailändische Küche mit offener Küche und Nachtmarkt-Flair.",
+    "Traditionele Thaise gerechten in hartje München.": "Traditionelle thailändische Gerichte im Herzen Münchens.",
+    "Thaise gerechten in Freising, ook om mee te nemen.": "Thailändische Gerichte in Freising, auch zum Mitnehmen.",
     "Café met mediterrane gerechten tussen citrusbomen.": "Café mit mediterranen Gerichten zwischen Zitrusbäumen.",
     "Schaatsen in de ijshal van Freising.": "Eislaufen in der Freisinger Eishalle.",
     "Vrij schaatsen in de SAP Garden in het Olympiapark.": "Öffentlicher Eislauf im SAP Garden im Olympiapark.",
@@ -188,7 +194,7 @@
     card.dataset.index = index;
 
     card.innerHTML = `
-      <div class="place-number">${String(index + 1).padStart(2, "0")}</div>
+      <div class="place-number">${index + 1}</div>
       <div>
         <button class="place-name" type="button"></button>
         <p class="place-note"></p>
@@ -205,9 +211,10 @@
     if (item.lat !== null && item.lng !== null) {
       const icon = L.divIcon({
         className: "custom-marker",
-        iconSize: [16, 16],
-        iconAnchor: [8, 8],
-        popupAnchor: [0, -8]
+        html: String(index + 1),
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+        popupAnchor: [0, -10]
       });
       const marker = L.marker([item.lat, item.lng], { icon })
         .addTo(map)
@@ -237,9 +244,30 @@
     cards[index].scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
+  function updateNavigation() {
+    const topbar = document.querySelector(".topbar-inner");
+    const nav = topbar.querySelector(".nav");
+    const brand = topbar.querySelector(".brand");
+    const languageSwitch = topbar.querySelector(".language-switch");
+    const style = getComputedStyle(topbar);
+    const available = topbar.clientWidth
+      - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      - 2 * parseFloat(style.columnGap)
+      - brand.getBoundingClientRect().width
+      - languageSwitch.getBoundingClientRect().width
+      - parseFloat(getComputedStyle(languageSwitch).marginLeft);
+    topbar.classList.toggle("compact-nav", nav.scrollWidth > available);
+  }
+
   function setupLanguageSwitch() {
     const topbarInner = document.querySelector(".topbar-inner");
     const nav = document.querySelector(".nav");
+    const select = document.createElement("select");
+    select.className = "nav-select";
+    nav.querySelectorAll("a").forEach(() => select.add(new Option()));
+    select.addEventListener("change", () => {
+      location.href = select.value;
+    });
     const wrapper = document.createElement("div");
     wrapper.className = "language-switch";
     wrapper.setAttribute("aria-label", "Taal / Sprache");
@@ -265,7 +293,8 @@
       wrapper.appendChild(button);
     });
 
-    nav.after(wrapper);
+    nav.after(select, wrapper);
+    new ResizeObserver(updateNavigation).observe(topbarInner);
   }
 
   function setLanguage(code) {
@@ -279,10 +308,16 @@
     if (brand) brand.textContent = t.brand;
     if (brandLink) brandLink.href = t.paths[0] + languageQuery;
 
+    const select = document.querySelector(".nav-select");
+    select.setAttribute("aria-label", t.navigation);
     document.querySelectorAll(".nav a").forEach((anchor, index) => {
       anchor.textContent = t.nav[index];
       anchor.href = t.paths[index] + languageQuery;
+      select.options[index].textContent = t.nav[index];
+      select.options[index].value = anchor.href;
+      select.options[index].selected = anchor.classList.contains("active");
     });
+    updateNavigation();
 
     const eyebrow = document.querySelector(".eyebrow");
     const heading = document.querySelector("h1");

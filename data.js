@@ -119,6 +119,38 @@ const SITE_DATA = {
       "url": "https://www.in-muenchen.de/gastro/asiatisch/chois-hotpot",
       "lat": 48.126332682135406,
       "lng": 11.556523352166728
+    },
+    {
+      "name": "Augustiner Freising",
+      "description": "Beiers eethuis met bier en traditionele gerechten.",
+      "travel": "15min",
+      "url": "https://www.freisinger-augustiner.de/",
+      "lat": 48.403372294312774,
+      "lng": 11.741221589814021
+    },
+    {
+      "name": "Khanittha Thai Restaurant",
+      "description": "Thaise keuken met open keuken en avondmarktsfeer.",
+      "travel": "30min",
+      "url": "https://khanittha.de/",
+      "lat": 48.12547322996662,
+      "lng": 11.605700565963863
+    },
+    {
+      "name": "Yum Thai Restaurant",
+      "description": "Traditionele Thaise gerechten in hartje München.",
+      "travel": "35min",
+      "url": "https://www.yum-thai.de/de",
+      "lat": 48.13419031871912,
+      "lng": 11.575393725484352
+    },
+    {
+      "name": "Thai Saeb Restaurant",
+      "description": "Thaise gerechten in Freising, ook om mee te nemen.",
+      "travel": "15min",
+      "url": "http://www.thaisaeb.de/index.php",
+      "lat": 48.38887351273742,
+      "lng": 11.736979278139847
     }
   ],
   "activiteiten": [
