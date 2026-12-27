@@ -139,7 +139,7 @@ const SITE_DATA = {
     {
       "name": "Yum Thai Restaurant",
       "description": "Traditionele Thaise gerechten in hartje München.",
-      "travel": "35min",
+      "travel": "40min",
       "url": "https://www.yum-thai.de/de",
       "lat": 48.13419031871912,
       "lng": 11.575393725484352
