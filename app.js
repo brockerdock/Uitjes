@@ -176,7 +176,7 @@
 
   const list = document.querySelector("#place-list");
   const mapElement = document.querySelector("#map");
-  const map = L.map(mapElement, { scrollWheelZoom: false });
+  const map = L.map(mapElement, { scrollWheelZoom: false, zoomSnap: 0 });
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -377,7 +377,7 @@
   setLanguage(language);
 
   if (bounds.length) {
-    map.fitBounds(bounds, { padding: [10, 10] });
+    map.fitBounds(bounds, { padding: [12, 12] });
   } else {
     map.setView([48.15, 11.58], 8);
   }
