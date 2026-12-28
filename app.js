@@ -16,7 +16,10 @@
       eyebrow: { eten: "Lokaal en in de omgeving", activiteiten: "Iets leuks doen", bezoekjes: "Musea & bezienswaardigheden" },
       title: { eten: "Eten", activiteiten: "Activiteiten", bezoekjes: "Bezoekjes" },
       count: "plekken",
+      showAll: "Toon alle plekken op de kaart",
       website: "Website",
+      route: "Route naar",
+      newTab: "opent in nieuw tabblad",
       navigation: "Kies een pagina",
       travelNote: "De tijden zijn geschatte reistijden vanaf thuis.",
       brand: "Leuke dingen rond Hallbergmoos"
@@ -27,7 +30,10 @@
       eyebrow: { eten: "Lokal und in der Umgebung", activiteiten: "Etwas Schönes erleben", bezoekjes: "Museen & Sehenswürdigkeiten" },
       title: { eten: "Essen", activiteiten: "Aktivitäten", bezoekjes: "Besichtigungen" },
       count: "Orte",
+      showAll: "Alle Orte auf der Karte anzeigen",
       website: "Webseite",
+      route: "Route zu",
+      newTab: "öffnet in neuem Tab",
       navigation: "Seite wählen",
       travelNote: "Die Zeiten sind geschätzte Fahrtzeiten von zu Hause.",
       brand: "Schöne Orte rund um Hallbergmoos"
@@ -187,6 +193,9 @@
   const markerByIndex = {};
   const cards = [];
   const bounds = [];
+  let isZooming = false;
+  map.on("zoomstart", () => { isZooming = true; });
+  map.on("zoomend", () => { isZooming = false; });
 
   items.forEach((item, index) => {
     const card = document.createElement("article");
@@ -205,6 +214,26 @@
         ${item.url ? `<a class="link" href="${item.url}" target="_blank" rel="noopener noreferrer"></a>` : ""}
       </div>
     `;
+    if (item.travel) {
+      if (Number.isFinite(item.lat) && Number.isFinite(item.lng)) {
+        const route = new URL("https://www.google.com/maps/dir/");
+        route.search = new URLSearchParams({
+          api: "1",
+          origin: "48.31921916986319,11.745319595129777",
+          destination: `${item.lat},${item.lng}`,
+          travelmode: "driving"
+        });
+        const link = document.createElement("a");
+        link.className = "travel";
+        link.href = route.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.travel;
+        card.querySelector(".travel").replaceWith(link);
+      } else {
+        console.warn("Missing coordinates for travel route:", item.name);
+      }
+    }
     list.appendChild(card);
     cards.push(card);
 
@@ -229,6 +258,7 @@
   });
 
   function activate(index) {
+    map.off("zoomend", fitAllPlaces);
     cards.forEach((card) => card.classList.remove("active"));
     cards[index].classList.add("active");
 
@@ -324,7 +354,11 @@
     const count = document.querySelector("#count");
     if (eyebrow) eyebrow.textContent = t.eyebrow[page];
     if (heading) heading.textContent = t.title[page];
-    if (count) count.textContent = items.length + " " + t.count;
+    if (count) {
+      count.textContent = items.length + " " + t.count;
+      count.setAttribute("aria-label", `${count.textContent} — ${t.showAll}`);
+      count.title = t.showAll;
+    }
     document.querySelector(".travel-note").textContent = t.travelNote;
 
     document.querySelectorAll(".language-switch button").forEach((button) => {
@@ -360,12 +394,22 @@
       const link = card.querySelector(".link");
       if (link) link.text = t.website + " ↗";
 
+      const travel = card.querySelector(".travel");
+      if (travel?.tagName === "A") {
+        travel.setAttribute("aria-label", `${t.route} ${displayName}, ${item.travel}, Google Maps (${t.newTab})`);
+      }
+
       const marker = markerByIndex[index];
       if (marker) {
         const popup = document.createElement("div");
         const title = document.createElement("strong");
         title.textContent = displayName;
-        popup.append(title, document.createElement("br"), item.travel || "");
+        popup.append(title, document.createElement("br"));
+        if (travel) {
+          const popupTravel = travel.cloneNode(true);
+          popupTravel.className = "popup-travel";
+          popup.append(popupTravel);
+        }
         marker.setPopupContent(popup);
       }
     });
@@ -376,9 +420,27 @@
   setupLanguageSwitch();
   setLanguage(language);
 
-  if (bounds.length) {
-    map.fitBounds(bounds, { padding: [12, 12] });
-  } else {
-    map.setView([48.15, 11.58], 8);
+  function fitAllPlaces() {
+    if (bounds.length) {
+      map.fitBounds(bounds, { padding: [12, 12], animate: false });
+    } else {
+      map.setView([48.15, 11.58], 8, { animate: false });
+    }
   }
+
+  function showAllPlaces() {
+    map.stop();
+    map.closePopup();
+    cards.forEach((card) => card.classList.remove("active"));
+    markers.forEach((marker) => marker.getElement()?.classList.remove("active"));
+    map.off("zoomend", fitAllPlaces);
+    if (isZooming) {
+      map.once("zoomend", fitAllPlaces);
+    } else {
+      fitAllPlaces();
+    }
+  }
+
+  document.querySelector("#count").addEventListener("click", showAllPlaces);
+  showAllPlaces();
 })();
