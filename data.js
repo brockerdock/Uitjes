@@ -353,6 +353,14 @@ const SITE_DATA = {
       "url": "https://www.muenchen.de/freizeit/eislaufstadien/eis-und-funsportzentrum-ost",
       "lat": 48.11227338770757,
       "lng": 11.632592685851524
+    },
+    {
+      "name": "Bauernhausmuseum Erding",
+      "description": null,
+      "travel": "20min",
+      "url": "https://www.landkreis-erding.de/buerger-verwaltung/kultur-bildung-sport/bauernhausmuseum-und-bauernmarkt/",
+      "lat": 48.30438,
+      "lng": 11.92424
     }
   ],
   "bezoekjes": [
@@ -571,6 +579,38 @@ const SITE_DATA = {
       "url": "https://www.hswt.de/forschung/forschungseinrichtungen/weihenstephaner-gaerten",
       "lat": 48.40197,
       "lng": 11.730057
+    },
+    {
+      "name": "Deutsches Museum - Verkehrszentrum",
+      "description": null,
+      "travel": "40min",
+      "url": "https://www.deutsches-museum.de/verkehrszentrum/",
+      "lat": 48.13286689009463,
+      "lng": 11.54209765431962
+    },
+    {
+      "name": "Museum Erding",
+      "description": null,
+      "travel": "20min",
+      "url": "https://museum-erding.de/portfolio/archaeologie/",
+      "lat": 48.30513,
+      "lng": 11.91085
+    },
+    {
+      "name": "ESO Supernova Planetarium",
+      "description": null,
+      "travel": "15min",
+      "url": "https://supernova.eso.org/visit/?lang=en",
+      "lat": 48.26025,
+      "lng": 11.67088
+    },
+    {
+      "name": "Archäologische Staatssammlung München",
+      "description": null,
+      "travel": "35min",
+      "url": "https://www.archaeologie.bayern/en/",
+      "lat": 48.144234,
+      "lng": 11.591265
     }
   ]
 };

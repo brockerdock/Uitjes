@@ -154,10 +154,15 @@
     "rondvaartboot op het Chiemmeer": ["Boottocht over de Chiemsee en langs de eilanden.", "Schifffahrt über den Chiemsee und zu den Inseln."],
     "Boulderwelt München Ost": ["Indoor boulderen in München-Oost.", "Indoor-Bouldern in München-Ost."],
     "Vliegveld visitor park": ["Vliegtuigen kijken vanaf de bezoekersheuvel.", "Flugzeuge vom Besucherhügel aus beobachten."],
+    "Bauernhausmuseum Erding": ["Openluchtmuseum met historische boerderijen; open van Pasen tot eind oktober op zaterdag, zondag en feestdagen.", "Freilichtmuseum mit historischen Bauernhäusern; von Ostern bis Ende Oktober an Samstagen, Sonn- und Feiertagen geöffnet."],
     "BMW Wereld": ["BMW-voertuigen en tentoonstellingen bij het Olympiapark.", "BMW-Fahrzeuge und Ausstellungen am Olympiapark."],
     "BMW Museum": ["De geschiedenis van BMW op twee en vier wielen.", "BMW-Geschichte auf zwei und vier Rädern."],
     "Motorwelt München": ["Historische en bijzondere auto's in een voormalige treinhal.", "Historische und besondere Autos in einer ehemaligen Lokhalle."],
     "Deutsches Museum": ["Museum over natuurwetenschap en techniek op de Museumsinsel.", "Museum für Naturwissenschaft und Technik auf der Museumsinsel."],
+    "Deutsches Museum - Verkehrszentrum": ["Museum over verkeer en mobiliteit in historische tentoonstellingshallen.", "Museum für Verkehr und Mobilität in historischen Messehallen."],
+    "Museum Erding": ["Archeologische vondsten uit de regio, waaronder Romeinse voorwerpen.", "Archäologische Funde aus der Region, darunter römische Fundstücke."],
+    "ESO Supernova Planetarium": ["Planetarium en interactieve tentoonstelling over sterrenkunde.", "Planetarium und interaktive Ausstellung über Astronomie."],
+    "Archäologische Staatssammlung München": ["Archeologische vondsten uit Beieren, van de steentijd tot later.", "Archäologische Funde aus Bayern von der Steinzeit bis in spätere Epochen."],
     "Domberg Freising": ["Kathedraal en historische gebouwen op de Domberg.", "Dom und historische Gebäude auf dem Freisinger Domberg."],
     "Musea in München": ["Een overzicht van musea in München.", "Eine Übersicht über Münchens Museen."],
     "Kerstmarkten in München": ["Een overzicht van kerstmarkten in de stad.", "Eine Übersicht der Weihnachtsmärkte in der Stadt."],
@@ -182,6 +187,9 @@
 
   const list = document.querySelector("#place-list");
   const mapElement = document.querySelector("#map");
+  const mapPanel = document.querySelector(".map-panel");
+  const topbar = document.querySelector(".topbar");
+  const stackedLayout = window.matchMedia("(max-width: 980px)");
   const map = L.map(mapElement, { scrollWheelZoom: false, zoomSnap: 0 });
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -203,12 +211,12 @@
     card.dataset.index = index;
 
     card.innerHTML = `
-      <div class="place-number">${index + 1}</div>
-      <div>
+      <div class="place-heading">
+        <div class="place-number">${index + 1}</div>
         <button class="place-name" type="button"></button>
-        <p class="place-note"></p>
-        <p class="place-description"></p>
       </div>
+      <p class="place-note"></p>
+      <p class="place-description"></p>
       <div class="place-actions">
         ${item.travel ? `<span class="travel">${item.travel}</span>` : ""}
         ${item.url ? `<a class="link" href="${item.url}" target="_blank" rel="noopener noreferrer"></a>` : ""}
@@ -240,22 +248,61 @@
     if (item.lat !== null && item.lng !== null) {
       const icon = L.divIcon({
         className: "custom-marker",
-        html: String(index + 1),
+        html: `<span class="marker-badge">${index + 1}</span>`,
         iconSize: [20, 20],
         iconAnchor: [10, 10],
         popupAnchor: [0, -10]
       });
-      const marker = L.marker([item.lat, item.lng], { icon })
-        .addTo(map)
-        .bindPopup("");
+      const marker = L.marker([item.lat, item.lng], { icon }).bindPopup("");
+      marker.on("add", () => {
+        marker.getElement().addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch" && event.buttons === 0) {
+            scrollToCard(index, "auto");
+          }
+        });
+      });
+      marker.addTo(map);
       markers.push(marker);
       markerByIndex[index] = marker;
       bounds.push([item.lat, item.lng]);
       marker.on("click", () => activate(index));
+      marker.on("mouseover", () => {
+        highlightMarker(index, true);
+        card.classList.add("marker-hovered");
+      });
+      marker.on("mouseout", () => {
+        highlightMarker(index, false);
+        card.classList.remove("marker-hovered");
+      });
     }
 
     card.querySelector(".place-name").addEventListener("click", () => activate(index));
+    card.addEventListener("mouseenter", () => highlightMarker(index, true));
+    card.addEventListener("mouseleave", () => highlightMarker(index, false));
   });
+
+  function highlightMarker(index, highlight) {
+    const marker = markerByIndex[index];
+    if (marker) {
+      marker.getElement()?.classList.toggle("hovered", highlight);
+      marker.setZIndexOffset(highlight ? 1000 : 0);
+    }
+  }
+
+  function scrollToCard(index, behavior) {
+    const card = cards[index].getBoundingClientRect();
+    if (stackedLayout.matches) {
+      const visibleTop = topbar.getBoundingClientRect().height + mapPanel.getBoundingClientRect().height + 16;
+      if (card.top < visibleTop || card.bottom > window.innerHeight) {
+        window.scrollBy({ top: card.top - visibleTop, behavior });
+      }
+    } else {
+      const panel = list.getBoundingClientRect();
+      if (card.top < panel.top || card.bottom > panel.bottom) {
+        list.scrollTo({ top: list.scrollTop + card.top - panel.top - 4, behavior });
+      }
+    }
+  }
 
   function activate(index) {
     map.off("zoomend", fitAllPlaces);
@@ -271,7 +318,7 @@
       marker.getElement()?.classList.add("active");
       map.setView([item.lat, item.lng], Math.max(map.getZoom(), 12), { animate: true });
     }
-    cards[index].scrollIntoView({ block: "nearest", behavior: "smooth" });
+    scrollToCard(index, "smooth");
   }
 
   function updateNavigation() {
@@ -287,6 +334,7 @@
       - languageSwitch.getBoundingClientRect().width
       - parseFloat(getComputedStyle(languageSwitch).marginLeft);
     topbar.classList.toggle("compact-nav", nav.scrollWidth > available);
+    document.documentElement.style.setProperty("--topbar-height", `${topbar.parentElement.getBoundingClientRect().height}px`);
   }
 
   function setupLanguageSwitch() {
