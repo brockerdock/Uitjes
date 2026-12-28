@@ -164,6 +164,7 @@
     "Volkssternwarte München": ["Rondleiding met planetarium en bij helder weer uitzicht door telescopen.", "Führung mit Planetarium und bei klarem Himmel Blick durch Teleskope."],
     "Lasertag LaserZone": ["Indoor lasergamen in Garching bij München.", "Indoor-Lasertag in Garching bei München."],
     "Evenementen in München": ["Overzicht van concerten, theater en andere evenementen op verschillende locaties.", "Übersicht über Konzerte, Theater und weitere Veranstaltungen an verschiedenen Orten."],
+    "Escape Room": ["Samen raadsels oplossen in een escaperoom in Neufahrn.", "Gemeinsam Rätsel in einem Escape Room in Neufahrn lösen."],
     "BMW Wereld": ["BMW-voertuigen en tentoonstellingen bij het Olympiapark.", "BMW-Fahrzeuge und Ausstellungen am Olympiapark."],
     "BMW Museum": ["De geschiedenis van BMW op twee en vier wielen.", "BMW-Geschichte auf zwei und vier Rädern."],
     "Motorwelt München": ["Historische en bijzondere auto's in een voormalige treinhal.", "Historische und besondere Autos in einer ehemaligen Lokhalle."],

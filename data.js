@@ -425,6 +425,14 @@ const SITE_DATA = {
       "url": "https://www.in-muenchen.de/veranstaltungen",
       "lat": 48.1374,
       "lng": 11.5754
+    },
+    {
+      "name": "Escape Room",
+      "description": null,
+      "travel": "10min",
+      "url": "https://www.escaperooms-muenchen.de/",
+      "lat": 48.32963990202585,
+      "lng": 11.691760871350693
     }
   ],
   "bezoekjes": [
@@ -623,7 +631,7 @@ const SITE_DATA = {
     {
       "name": "Harman winkel",
       "description": "JBL- en Harman-audioapparatuur uitproberen in München.",
-      "travel": "50min",
+      "travel": "40min",
       "url": "https://jbl-store-munich.com/",
       "lat": 48.134803,
       "lng": 11.568841
