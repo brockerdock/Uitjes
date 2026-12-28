@@ -155,6 +155,9 @@
     "Boulderwelt München Ost": ["Indoor boulderen in München-Oost.", "Indoor-Bouldern in München-Ost."],
     "Vliegveld visitor park": ["Vliegtuigen kijken vanaf de bezoekersheuvel.", "Flugzeuge vom Besucherhügel aus beobachten."],
     "Bauernhausmuseum Erding": ["Openluchtmuseum met historische boerderijen; open van Pasen tot eind oktober op zaterdag, zondag en feestdagen.", "Freilichtmuseum mit historischen Bauernhäusern; von Ostern bis Ende Oktober an Samstagen, Sonn- und Feiertagen geöffnet."],
+    "pep Einkaufscenter Neuperlach": ["Winkelcentrum in Neuperlach met winkels, cafés en restaurants.", "Einkaufszentrum in Neuperlach mit Geschäften, Cafés und Restaurants."],
+    "Riem Arcaden": ["Winkelcentrum in Messestadt Riem met winkels en een foodcourt.", "Einkaufszentrum in der Messestadt Riem mit Geschäften und Foodcourt."],
+    "Olympia-Einkaufszentrum": ["Winkelcentrum in München-Moosach met winkels en eetgelegenheden.", "Einkaufszentrum in München-Moosach mit Geschäften und Gastronomie."],
     "BMW Wereld": ["BMW-voertuigen en tentoonstellingen bij het Olympiapark.", "BMW-Fahrzeuge und Ausstellungen am Olympiapark."],
     "BMW Museum": ["De geschiedenis van BMW op twee en vier wielen.", "BMW-Geschichte auf zwei und vier Rädern."],
     "Motorwelt München": ["Historische en bijzondere auto's in een voormalige treinhal.", "Historische und besondere Autos in einer ehemaligen Lokhalle."],
@@ -201,11 +204,8 @@
   const markerByIndex = {};
   const cards = [];
   const bounds = [];
-  let isZooming = false;
-  let popupResetTimer;
-  let mapResetFrame;
-  map.on("zoomstart", () => { isZooming = true; });
-  map.on("zoomend", () => { isZooming = false; });
+  let isProgrammaticMove = false;
+  map.on("moveend", () => { isProgrammaticMove = false; });
 
   items.forEach((item, index) => {
     const card = document.createElement("article");
@@ -255,10 +255,10 @@
         iconAnchor: [10, 10],
         popupAnchor: [0, -10]
       });
-      const marker = L.marker([item.lat, item.lng], { icon }).bindPopup("");
+      const marker = L.marker([item.lat, item.lng], { icon }).bindPopup("", { autoPan: false });
       marker.on("add", () => {
         marker.getElement().addEventListener("pointerenter", (event) => {
-          if (event.pointerType !== "touch" && event.buttons === 0) {
+          if (!isProgrammaticMove && event.pointerType !== "touch" && event.buttons === 0) {
             scrollToCard(index, "auto");
           }
         });
@@ -278,7 +278,9 @@
       });
     }
 
-    card.querySelector(".place-name").addEventListener("click", () => activate(index));
+    card.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) activate(index);
+    });
     card.addEventListener("mouseenter", () => highlightMarker(index, true));
     card.addEventListener("mouseleave", () => highlightMarker(index, false));
   });
@@ -307,10 +309,6 @@
   }
 
   function activate(index) {
-    clearTimeout(popupResetTimer);
-    cancelAnimationFrame(mapResetFrame);
-    map.off("zoomend", fitAllPlaces);
-    map.off("zoomend", flyToAllPlaces);
     cards.forEach((card) => card.classList.remove("active"));
     cards[index].classList.add("active");
 
@@ -321,7 +319,8 @@
     if (marker) {
       marker.openPopup();
       marker.getElement()?.classList.add("active");
-      map.setView([item.lat, item.lng], Math.max(map.getZoom(), 12), { animate: true });
+      isProgrammaticMove = true;
+      map.flyTo([item.lat, item.lng], Math.max(map.getZoom(), 12), { duration: 1 });
     }
     scrollToCard(index, "smooth");
   }
@@ -481,49 +480,18 @@
     }
   }
 
-  function flyToAllPlaces() {
+  function showAllPlaces() {
+    map.closePopup();
+    cards.forEach((card) => card.classList.remove("active"));
+    markers.forEach((marker) => marker.getElement()?.classList.remove("active"));
+    isProgrammaticMove = true;
     if (bounds.length) {
-      map.flyToBounds(bounds, { padding: [12, 12], duration: 0.6 });
+      map.flyToBounds(bounds, { padding: [12, 12], duration: 1 });
     } else {
-      map.flyTo([48.15, 11.58], 8, { duration: 0.6 });
+      map.flyTo([48.15, 11.58], 8, { duration: 1 });
     }
   }
 
-  function resetMapView(animate = false) {
-    cancelAnimationFrame(mapResetFrame);
-    // Let Leaflet start any zoom already queued for the next animation frame.
-    mapResetFrame = requestAnimationFrame(() => {
-      map.stop();
-      map.off("zoomend", fitAllPlaces);
-      map.off("zoomend", flyToAllPlaces);
-      const fit = animate ? flyToAllPlaces : fitAllPlaces;
-      if (isZooming) {
-        map.once("zoomend", fit);
-      } else {
-        fit();
-      }
-    });
-  }
-
-  function showAllPlaces() {
-    map.closePopup();
-    clearTimeout(popupResetTimer);
-    cards.forEach((card) => card.classList.remove("active"));
-    markers.forEach((marker) => marker.getElement()?.classList.remove("active"));
-    resetMapView();
-  }
-
-  map.on("popupclose", () => {
-    clearTimeout(popupResetTimer);
-    popupResetTimer = setTimeout(() => resetMapView(true), 0);
-  });
-  map.on("popupopen", () => {
-    clearTimeout(popupResetTimer);
-    cancelAnimationFrame(mapResetFrame);
-    map.off("zoomend", fitAllPlaces);
-    map.off("zoomend", flyToAllPlaces);
-  });
-
   document.querySelector("#count").addEventListener("click", showAllPlaces);
-  showAllPlaces();
+  fitAllPlaces();
 })();

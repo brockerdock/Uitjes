@@ -29,56 +29,56 @@ const SITE_DATA = {
       "description": null,
       "travel": "20min",
       "url": "https://www.hofbrauhaus-freising.de/",
-      "lat": 48.4,
-      "lng": 11.7439
+      "lat": 48.40601312560324,
+      "lng": 11.746633668932565
     },
     {
       "name": "Vietnames Restaurant in Freising",
       "description": null,
       "travel": "20min",
       "url": "https://byvufreising.de/",
-      "lat": 48.4002,
-      "lng": 11.7438
+      "lat": 48.39901743696974,
+      "lng": 11.739782094720212
     },
     {
       "name": "Wallberg Panorama-Restaurant",
       "description": "Op een berg, bereikbaar met de kabelbaan",
       "travel": "1:20h",
       "url": "https://www.tegernsee.com/en/a-wallberg-panorama-restaurant",
-      "lat": 47.6669,
-      "lng": 11.8024
+      "lat": 47.661240,
+      "lng": 11.793676
     },
     {
       "name": "Frau im Mond",
       "description": "Op een eiland in de rivier de Isar",
       "travel": "40min",
       "url": "https://www.deutsches-museum.de/museumsinsel/besuch/besuch-planen/gastronomie/frau-im-mond",
-      "lat": 48.1299,
-      "lng": 11.5845
+      "lat": 48.129276,
+      "lng": 11.581760
     },
     {
       "name": "Gasthaus Weinbauer",
       "description": "Beierse keuken",
       "travel": "30min",
       "url": "https://weinbauer-muenchen.de/",
-      "lat": 48.1621,
-      "lng": 11.5823
+      "lat": 48.16002081452688,
+      "lng": 11.587057221862711
     },
     {
       "name": "Biergarten am chinesischen Turm",
       "description": "Englischer Garten",
       "travel": "40min",
       "url": "https://www.muenchen.de/sehenswuerdigkeiten/top-sehenswuerdigkeiten/chinesischer-turm",
-      "lat": 48.1525,
-      "lng": 11.5915
+      "lat": 48.152076,
+      "lng": 11.592314
     },
     {
       "name": "Nana",
       "description": "Israëlisch restaurant",
       "travel": "40min",
       "url": "https://www.nana-muenchen.de/",
-      "lat": 48.1342,
-      "lng": 11.5776
+      "lat": 48.12987047954137,
+      "lng": 11.597895741961224
     },
     {
       "name": "Cafélina",
@@ -109,48 +109,48 @@ const SITE_DATA = {
       "description": "Café met mediterrane gerechten tussen citrusbomen.",
       "travel": "20min",
       "url": "https://www.orangerie-cafe.de/",
-      "lat": 48.40319585001479,
-      "lng": 11.729623792835538
+      "lat": 48.40204375859715,
+      "lng": 11.729664704686812
     },
     {
       "name": "Chois Hotpot & Lounge",
       "description": "Chinese hotpot om zelf aan tafel te bereiden.",
       "travel": "45min",
       "url": "https://www.in-muenchen.de/gastro/asiatisch/chois-hotpot",
-      "lat": 48.126332682135406,
-      "lng": 11.556523352166728
+      "lat": 48.12545025536425,
+      "lng": 11.556808507672125
     },
     {
       "name": "Augustiner Freising",
       "description": "Beiers eethuis met bier en traditionele gerechten.",
       "travel": "15min",
       "url": "https://www.freisinger-augustiner.de/",
-      "lat": 48.403372294312774,
-      "lng": 11.741221589814021
+      "lat": 48.39979141649313,
+      "lng": 11.741640514545399
     },
     {
       "name": "Khanittha Thai Restaurant",
       "description": "Thaise keuken met open keuken en avondmarktsfeer.",
       "travel": "30min",
       "url": "https://khanittha.de/",
-      "lat": 48.12547322996662,
-      "lng": 11.605700565963863
+      "lat": 48.124717939841425,
+      "lng": 11.605775545023135
     },
     {
       "name": "Yum Thai Restaurant",
       "description": "Traditionele Thaise gerechten in hartje München.",
       "travel": "35min",
       "url": "https://www.yum-thai.de/de",
-      "lat": 48.13419031871912,
-      "lng": 11.575393725484352
+      "lat": 48.13401672289521,
+      "lng": 11.575380217870192
     },
     {
       "name": "Thai Saeb Restaurant",
       "description": "Thaise gerechten in Freising, ook om mee te nemen.",
       "travel": "15min",
       "url": "http://www.thaisaeb.de/index.php",
-      "lat": 48.38887351273742,
-      "lng": 11.736979278139847
+      "lat": 48.386818381831525,
+      "lng": 11.736812850472159
     }
   ],
   "activiteiten": [
@@ -175,8 +175,8 @@ const SITE_DATA = {
       "description": null,
       "travel": "20min",
       "url": "https://therme-erding.de",
-      "lat": 48.2878,
-      "lng": 11.8903
+      "lat": 48.290231,
+      "lng": 11.888578
     },
     {
       "name": "Weihenstephan browerei rondleiding",
@@ -191,16 +191,16 @@ const SITE_DATA = {
       "description": null,
       "travel": "1:30h",
       "url": "https://www.tourentipp.com/de/touren/jochberg-bergtour-walchensee_1.html",
-      "lat": 47.6317,
-      "lng": 11.3632
+      "lat": 47.620455,
+      "lng": 11.349092
     },
     {
       "name": "Wandeling Blomberg",
       "description": null,
       "travel": "1h",
       "url": "https://www.toelzer-land.de/genusswanderungen?artid=%7B8d744a0f-ad36-b193-3e4a-4e4fd73393db%7D&lang=de",
-      "lat": 47.7109,
-      "lng": 11.5008
+      "lat": 47.747921,
+      "lng": 11.515032
     },
     {
       "name": "De Partnachklamm (Garmisch-Paartenkirchen)",
@@ -215,32 +215,32 @@ const SITE_DATA = {
       "description": null,
       "travel": "1h",
       "url": "https://www.tegernsee.com/",
-      "lat": 47.7167,
-      "lng": 11.7541
+      "lat": 47.719306,
+      "lng": 11.739469
     },
     {
       "name": "rondvaartboot op het Tegernmeer",
       "description": null,
       "travel": "1h",
       "url": "https://www.seenschifffahrt.de/de/tegernsee#c186",
-      "lat": 47.7167,
-      "lng": 11.7541
+      "lat": 47.709448,
+      "lng": 11.752625
     },
     {
       "name": "Zomerrodelbaan of Slee",
       "description": null,
       "travel": "1h",
       "url": "https://www.der-blomberg.de/",
-      "lat": 47.7109,
-      "lng": 11.5008
+      "lat": 47.747893,
+      "lng": 11.515345
     },
     {
       "name": "Skiegebied Lenggries",
       "description": null,
       "travel": "1h",
       "url": "https://www.lenggries.de/aktiv/winter/ski-snowboard/ski-snowboardparadies-brauneck",
-      "lat": 47.6794,
-      "lng": 11.5807
+      "lat": 47.674916,
+      "lng": 11.554477
     },
     {
       "name": "Zugspitze (Top van Duitsland)",
@@ -255,16 +255,16 @@ const SITE_DATA = {
       "description": null,
       "travel": "1:20h",
       "url": "https://kristall-trimini.de/",
-      "lat": 47.6332,
-      "lng": 11.5815
+      "lat": 47.655948,
+      "lng": 11.354286
     },
     {
       "name": "Proeverij Markthall",
       "description": "Rondleidingen alleen van maart tot oktober.",
       "travel": "40min",
       "url": "https://www.muenchen.travel/angebote/buchen/fuehrung-durch-die-grossmarkthalle#/",
-      "lat": 48.1351,
-      "lng": 11.5791
+      "lat": 48.1194868,
+      "lng": 11.5558558
     },
     {
       "name": "sightseeing Bus-tocht door München",
@@ -279,32 +279,32 @@ const SITE_DATA = {
       "description": null,
       "travel": "20min",
       "url": "https://erdinger.de/en-INT/brewery-tours",
-      "lat": 48.3054,
-      "lng": 11.9022
+      "lat": 48.3147774,
+      "lng": 11.890095
     },
     {
       "name": "Boulderen",
       "description": null,
       "travel": "20min",
       "url": "https://kletterzentrum-freising.de/start.html",
-      "lat": 48.4009,
-      "lng": 11.7419
+      "lat": 48.392105,
+      "lng": 11.741708
     },
     {
       "name": "rondvaartboot op het Chiemmeer",
       "description": null,
       "travel": "1:20h",
       "url": "https://www.chiemsee-schifffahrt.de/de/fahrplaene/winterfahrplan-ab-16092024",
-      "lat": 47.8682,
-      "lng": 12.3874
+      "lat": 47.860300,
+      "lng": 12.366221
     },
     {
       "name": "Boulderwelt München Ost",
       "description": null,
       "travel": "30min",
       "url": "http://www.boulderwelt-muenchen-ost.de/",
-      "lat": 48.1262946557568,
-      "lng": 11.61104430002108
+      "lat": 48.125872,
+      "lng": 11.611062
     },
     {
       "name": "Vliegveld visitor park",
@@ -319,16 +319,16 @@ const SITE_DATA = {
       "description": "Vaart alleen van maart tot oktober.",
       "travel": "50min",
       "url": "https://www.seenschifffahrt.de/de/starnberger-see/besucher-information",
-      "lat": 47.99811778086111,
-      "lng": 11.342088807552534
+      "lat": 47.995584,
+      "lng": 11.343202
     },
     {
       "name": "Der Flaucher",
       "description": "Wandelen langs de Isar, met grindbanken en een houten brug.",
       "travel": "40min",
       "url": "https://www.muenchen.de/freizeit/flaucher-flauchersteg",
-      "lat": 48.108898156419244,
-      "lng": 11.556272494761078
+      "lat": 48.104642,
+      "lng": 11.553166
     },
     {
       "name": "Schaatsen in Freising",
@@ -351,16 +351,40 @@ const SITE_DATA = {
       "description": "Schaatsen in de buitenlucht bij het Ostpark.",
       "travel": "40min",
       "url": "https://www.muenchen.de/freizeit/eislaufstadien/eis-und-funsportzentrum-ost",
-      "lat": 48.11227338770757,
-      "lng": 11.632592685851524
+      "lat": 48.111996,
+      "lng": 11.632084
     },
     {
       "name": "Bauernhausmuseum Erding",
       "description": null,
       "travel": "20min",
       "url": "https://www.landkreis-erding.de/buerger-verwaltung/kultur-bildung-sport/bauernhausmuseum-und-bauernmarkt/",
-      "lat": 48.30438,
-      "lng": 11.92424
+      "lat": 48.304196,
+      "lng": 11.925217
+    },
+    {
+      "name": "pep Einkaufscenter Neuperlach",
+      "description": null,
+      "travel": "40min",
+      "url": "https://www.pep-muenchen.de/",
+      "lat": 48.101131,
+      "lng": 11.644776
+    },
+    {
+      "name": "Riem Arcaden",
+      "description": null,
+      "travel": "35min",
+      "url": "https://www.riemarcaden.de/",
+      "lat": 48.132249,
+      "lng": 11.691209
+    },
+    {
+      "name": "Olympia-Einkaufszentrum",
+      "description": null,
+      "travel": "30min",
+      "url": "https://www.olympia-einkaufszentrum.de/",
+      "lat": 48.183329,
+      "lng": 11.531643
     }
   ],
   "bezoekjes": [
@@ -401,8 +425,8 @@ const SITE_DATA = {
       "description": null,
       "travel": "20min",
       "url": "https://dombergfreising.de/",
-      "lat": 48.3993,
-      "lng": 11.7435
+      "lat": 48.398874,
+      "lng": 11.746346
     },
     {
       "name": "Musea in München",
@@ -433,8 +457,8 @@ const SITE_DATA = {
       "description": null,
       "travel": "1:45h",
       "url": "https://www.hohenschwangau.de/schloss-hohenschwangau",
-      "lat": 47.5553,
-      "lng": 10.7361
+      "lat": 47.555674,
+      "lng": 10.736380
     },
     {
       "name": "Stadion van Bayern München met Museum",
@@ -449,40 +473,40 @@ const SITE_DATA = {
       "description": null,
       "travel": "30min",
       "url": "https://www.olympiapark.de/",
-      "lat": 48.1751,
-      "lng": 11.551
+      "lat": 48.175427,
+      "lng": 11.551988
     },
     {
       "name": "Olympiatoren München",
       "description": null,
       "travel": "30min",
       "url": "https://www.olympiapark.de/de/attraktionen-und-gastronomie/sightseeing/besichtigung-olympiaturm",
-      "lat": 48.171,
-      "lng": 11.5502
+      "lat": 48.174358,
+      "lng": 11.553748
     },
     {
       "name": "Audi Forum Ingolstadt",
       "description": null,
       "travel": "50min",
       "url": "https://www.audi.de/audi-forum-ingolstadt/de/besucherservice/",
-      "lat": 48.783,
-      "lng": 11.4086
+      "lat": 48.782863,
+      "lng": 11.413907
     },
     {
       "name": "Flugwerft Schleißheim",
       "description": null,
       "travel": "30min",
       "url": "https://www.deutsches-museum.de/flugwerft-schleissheim",
-      "lat": 48.2453129,
-      "lng": 11.5558571
+      "lat": 48.246186,
+      "lng": 11.557157
     },
     {
       "name": "Münchner Dom (Frauenkirche)",
       "description": null,
       "travel": "30min",
       "url": "https://www.muenchner-dom.de/",
-      "lat": 48.1382,
-      "lng": 11.5736
+      "lat": 48.138665,
+      "lng": 11.573013
     },
     {
       "name": "Slot Nymphenburg",
@@ -497,16 +521,16 @@ const SITE_DATA = {
       "description": null,
       "travel": "30min",
       "url": "https://www.muenchen.de/sehenswuerdigkeiten/bauwerke-und-denkmaeler/synagoge-ohel-jakob",
-      "lat": 48.1336,
-      "lng": 11.5722
+      "lat": 48.134371769974976,
+      "lng": 11.572336575117678
     },
     {
       "name": "KZ Dachau herdenking",
       "description": null,
       "travel": "30min",
       "url": "https://www.kz-gedenkstaette-dachau.de/",
-      "lat": 48.2687,
-      "lng": 11.4691
+      "lat": 48.267930,
+      "lng": 11.468787
     },
     {
       "name": "MTU Museum (Maar 3 dagen geopend per jaar)",
@@ -521,16 +545,16 @@ const SITE_DATA = {
       "description": null,
       "travel": "1:20h",
       "url": "https://www.herrenchiemsee.de/deutsch/n_schloss/index.htm",
-      "lat": 47.8605,
-      "lng": 12.4007
+      "lat": 47.860654,
+      "lng": 12.402759
     },
     {
       "name": "Formula 1 tentoonstelling",
       "description": null,
       "travel": "40min",
       "url": "https://f1exhibition.com/de/munich/",
-      "lat": 48.14875863409747,
-      "lng": 11.527587728915003
+      "lat": 48.147286,
+      "lng": 11.524122
     },
     {
       "name": "Viktualienmarkt",
@@ -553,16 +577,16 @@ const SITE_DATA = {
       "description": "Museum over de handelsfamilies Fugger en Welser.",
       "travel": "1h",
       "url": "https://www.fugger-und-welser-museum.de/",
-      "lat": 48.38760792149684,
-      "lng": 10.899551416111352
+      "lat": 48.374082,
+      "lng": 10.900385
     },
     {
       "name": "Harman winkel",
       "description": "JBL- en Harman-audioapparatuur uitproberen in München.",
       "travel": "50min",
       "url": "https://jbl-store-munich.com/",
-      "lat": 48.13517910930745,
-      "lng": 11.568645995399988
+      "lat": 48.134803,
+      "lng": 11.568841
     },
     {
       "name": "Slot Schleißheim",
@@ -577,8 +601,8 @@ const SITE_DATA = {
       "description": "Proeftuinen in Freising; de Sichtungsgarten is seizoensgebonden geopend.",
       "travel": "20min",
       "url": "https://www.hswt.de/forschung/forschungseinrichtungen/weihenstephaner-gaerten",
-      "lat": 48.40197,
-      "lng": 11.730057
+      "lat": 48.401044,
+      "lng": 11.729565
     },
     {
       "name": "Deutsches Museum - Verkehrszentrum",
@@ -601,8 +625,8 @@ const SITE_DATA = {
       "description": null,
       "travel": "15min",
       "url": "https://supernova.eso.org/visit/?lang=en",
-      "lat": 48.26025,
-      "lng": 11.67088
+      "lat": 48.259476,
+      "lng": 11.670530
     },
     {
       "name": "Archäologische Staatssammlung München",
