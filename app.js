@@ -69,6 +69,7 @@
     "Brouwerij rondleiding": "Brauereiführung",
     "Boulderen": "Bouldern",
     "Boulderwelt München Ost": "Boulderwelt München Ost",
+    "Evenementen in München": "Veranstaltungen in München",
     "Vliegveld visitor park": "Besucherpark Flughafen München",
     "rondvaartboot op het Starnberger meer": "Schifffahrt auf dem Starnberger See",
     "rondvaartboot op het Chiemmeer": "Schifffahrt auf dem Chiemsee",
@@ -146,7 +147,7 @@
     "rondvaartboot op het Tegernmeer": ["Boottocht langs de oevers van de Tegernsee.", "Schifffahrt entlang der Ufer des Tegernsees."],
     "Zomerrodelbaan of Slee": ["Rodelplezier op de Blomberg.", "Rodelspaß am Blomberg."],
     "Skiegebied Lenggries": ["Skiën en snowboarden op het Brauneck.", "Skifahren und Snowboarden am Brauneck."],
-    "Zugspitze (Top van Duitsland)": ["Bergpanorama en gletsjer boven Garmisch.", "Bergpanorama und Gletscher oberhalb von Garmisch."],
+    "Zugspitze (Top van Duitsland)": ["Kabelbaan vanaf de Eibsee naar de Zugspitze met uitzicht op de bergen.", "Seilbahn vom Eibsee zur Zugspitze mit Bergpanorama."],
     "Kristalltherme": ["Thermaalbad aan de Kochelsee met uitzicht op de Alpen.", "Thermalbad am Kochelsee mit Blick auf die Alpen."],
     "sightseeing Bus-tocht door München": ["Stadstour langs bezienswaardigheden van München.", "Stadtrundfahrt zu Münchens Sehenswürdigkeiten."],
     "Brouwerij rondleiding": ["Ontdek de Erdinger-brouwerij met bierproeverij.", "Die Erdinger Brauerei mit Bierprobe entdecken."],
@@ -158,6 +159,11 @@
     "pep Einkaufscenter Neuperlach": ["Winkelcentrum in Neuperlach met winkels, cafés en restaurants.", "Einkaufszentrum in Neuperlach mit Geschäften, Cafés und Restaurants."],
     "Riem Arcaden": ["Winkelcentrum in Messestadt Riem met winkels en een foodcourt.", "Einkaufszentrum in der Messestadt Riem mit Geschäften und Foodcourt."],
     "Olympia-Einkaufszentrum": ["Winkelcentrum in München-Moosach met winkels en eetgelegenheden.", "Einkaufszentrum in München-Moosach mit Geschäften und Gastronomie."],
+    "Schafhof Freising": ["Kunsttentoonstellingen en een café in een voormalige koninklijke schaapsstal.", "Kunstausstellungen und ein Café in einem ehemaligen königlichen Schafstall."],
+    "Müllersches Volksbad": ["Jugendstilzwembad met een Romeins-Iers stoombad aan de Isar.", "Jugendstilbad mit römisch-irischem Dampfbad an der Isar."],
+    "Volkssternwarte München": ["Rondleiding met planetarium en bij helder weer uitzicht door telescopen.", "Führung mit Planetarium und bei klarem Himmel Blick durch Teleskope."],
+    "Lasertag LaserZone": ["Indoor lasergamen in Garching bij München.", "Indoor-Lasertag in Garching bei München."],
+    "Evenementen in München": ["Overzicht van concerten, theater en andere evenementen op verschillende locaties.", "Übersicht über Konzerte, Theater und weitere Veranstaltungen an verschiedenen Orten."],
     "BMW Wereld": ["BMW-voertuigen en tentoonstellingen bij het Olympiapark.", "BMW-Fahrzeuge und Ausstellungen am Olympiapark."],
     "BMW Museum": ["De geschiedenis van BMW op twee en vier wielen.", "BMW-Geschichte auf zwei und vier Rädern."],
     "Motorwelt München": ["Historische en bijzondere auto's in een voormalige treinhal.", "Historische und besondere Autos in einer ehemaligen Lokhalle."],
@@ -166,6 +172,8 @@
     "Museum Erding": ["Archeologische vondsten uit de regio, waaronder Romeinse voorwerpen.", "Archäologische Funde aus der Region, darunter römische Fundstücke."],
     "ESO Supernova Planetarium": ["Planetarium en interactieve tentoonstelling over sterrenkunde.", "Planetarium und interaktive Ausstellung über Astronomie."],
     "Archäologische Staatssammlung München": ["Archeologische vondsten uit Beieren, van de steentijd tot later.", "Archäologische Funde aus Bayern von der Steinzeit bis in spätere Epochen."],
+    "MVG Museum": ["Historische trams en bussen in een oude werkplaats; alleen op geselecteerde dagen geopend.", "Historische Trambahnen und Busse in einer alten Werkstatt; nur an ausgewählten Tagen geöffnet."],
+    "Kelten Römer Museum Manching": ["Keltische en Romeinse vondsten, waaronder twee Romeinse schepen.", "Keltische und römische Funde, darunter zwei römische Schiffe."],
     "Domberg Freising": ["Kathedraal en historische gebouwen op de Domberg.", "Dom und historische Gebäude auf dem Freisinger Domberg."],
     "Musea in München": ["Een overzicht van musea in München.", "Eine Übersicht über Münchens Museen."],
     "Kerstmarkten in München": ["Een overzicht van kerstmarkten in de stad.", "Eine Übersicht der Weihnachtsmärkte in der Stadt."],
@@ -321,6 +329,8 @@
       marker.getElement()?.classList.add("active");
       isProgrammaticMove = true;
       map.flyTo([item.lat, item.lng], Math.max(map.getZoom(), 12), { duration: 1 });
+    } else {
+      map.closePopup();
     }
     scrollToCard(index, "smooth");
   }

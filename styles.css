@@ -332,7 +332,7 @@ h1 {
 
 .custom-marker.active .marker-badge {
   background: var(--gold);
-  transform: scale(1.55);
+  transform: scale(1.2);
   box-shadow: 0 5px 18px rgba(106,79,22,.45);
 }
 
@@ -342,7 +342,7 @@ h1 {
   box-shadow: 0 5px 18px rgba(106,79,22,.45);
 }
 
-.custom-marker.active.hovered .marker-badge { transform: scale(1.55); }
+.custom-marker.active.hovered .marker-badge { transform: scale(1.2); }
 
 .map-panel .leaflet-popup-content {
   margin: 8px 24px 8px 10px;

@@ -247,8 +247,8 @@ const SITE_DATA = {
       "description": null,
       "travel": "1:30h",
       "url": "https://zugspitze.de/",
-      "lat": 47.4211,
-      "lng": 10.9857
+      "lat": 47.45666392517836,
+      "lng": 10.992123386482447
     },
     {
       "name": "Kristalltherme",
@@ -385,6 +385,46 @@ const SITE_DATA = {
       "url": "https://www.olympia-einkaufszentrum.de/",
       "lat": 48.183329,
       "lng": 11.531643
+    },
+    {
+      "name": "Schafhof Freising",
+      "description": null,
+      "travel": "20min",
+      "url": "https://www.schafhof-kunstforum.de/",
+      "lat": 48.4114001,
+      "lng": 11.729783
+    },
+    {
+      "name": "Müllersches Volksbad",
+      "description": null,
+      "travel": "35min",
+      "url": "https://www.swm.de/baeder/muellersches-volksbad",
+      "lat": 48.1323938,
+      "lng": 11.5884797
+    },
+    {
+      "name": "Volkssternwarte München",
+      "description": null,
+      "travel": "30min",
+      "url": "https://sternwarte-muenchen.de/",
+      "lat": 48.1220614,
+      "lng": 11.6070194
+    },
+    {
+      "name": "Lasertag LaserZone",
+      "description": null,
+      "travel": "20min",
+      "url": "https://laserzone.de/lasertag-muenchen/",
+      "lat": 48.25532309635875,
+      "lng": 11.613140577343414
+    },
+    {
+      "name": "Evenementen in München",
+      "description": null,
+      "travel": "20-60min",
+      "url": "https://www.in-muenchen.de/veranstaltungen",
+      "lat": 48.1374,
+      "lng": 11.5754
     }
   ],
   "bezoekjes": [
@@ -635,6 +675,22 @@ const SITE_DATA = {
       "url": "https://www.archaeologie.bayern/en/",
       "lat": 48.144234,
       "lng": 11.591265
+    },
+    {
+      "name": "MVG Museum",
+      "description": null,
+      "travel": "35min",
+      "url": "https://www.mvg.de/ueber-die-mvg/mvg-museum.html",
+      "lat": 48.1031033,
+      "lng": 11.6020919
+    },
+    {
+      "name": "Kelten Römer Museum Manching",
+      "description": null,
+      "travel": "40min",
+      "url": "https://museum-manching.de/",
+      "lat": 48.712845,
+      "lng": 11.492413
     }
   ]
 };
