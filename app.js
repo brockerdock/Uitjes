@@ -310,6 +310,7 @@
     clearTimeout(popupResetTimer);
     cancelAnimationFrame(mapResetFrame);
     map.off("zoomend", fitAllPlaces);
+    map.off("zoomend", flyToAllPlaces);
     cards.forEach((card) => card.classList.remove("active"));
     cards[index].classList.add("active");
 
@@ -480,16 +481,26 @@
     }
   }
 
-  function resetMapView() {
+  function flyToAllPlaces() {
+    if (bounds.length) {
+      map.flyToBounds(bounds, { padding: [12, 12], duration: 0.6 });
+    } else {
+      map.flyTo([48.15, 11.58], 8, { duration: 0.6 });
+    }
+  }
+
+  function resetMapView(animate = false) {
     cancelAnimationFrame(mapResetFrame);
     // Let Leaflet start any zoom already queued for the next animation frame.
     mapResetFrame = requestAnimationFrame(() => {
       map.stop();
       map.off("zoomend", fitAllPlaces);
+      map.off("zoomend", flyToAllPlaces);
+      const fit = animate ? flyToAllPlaces : fitAllPlaces;
       if (isZooming) {
-        map.once("zoomend", fitAllPlaces);
+        map.once("zoomend", fit);
       } else {
-        fitAllPlaces();
+        fit();
       }
     });
   }
@@ -504,12 +515,13 @@
 
   map.on("popupclose", () => {
     clearTimeout(popupResetTimer);
-    popupResetTimer = setTimeout(resetMapView, 0);
+    popupResetTimer = setTimeout(() => resetMapView(true), 0);
   });
   map.on("popupopen", () => {
     clearTimeout(popupResetTimer);
     cancelAnimationFrame(mapResetFrame);
     map.off("zoomend", fitAllPlaces);
+    map.off("zoomend", flyToAllPlaces);
   });
 
   document.querySelector("#count").addEventListener("click", showAllPlaces);

@@ -356,6 +356,8 @@ h1 {
     top: var(--topbar-height);
     height: min(var(--stacked-map-max-height, 520px), max(0px, calc(60vh - var(--topbar-height) - 16px)));
     height: min(var(--stacked-map-max-height, 520px), max(0px, calc(60dvh - var(--topbar-height) - 16px)));
+    max-height: 35vh;
+    max-height: 35dvh;
     min-height: 0;
     flex: 0 0 auto;
     order: -1;
