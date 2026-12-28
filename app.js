@@ -202,6 +202,8 @@
   const cards = [];
   const bounds = [];
   let isZooming = false;
+  let popupResetTimer;
+  let mapResetFrame;
   map.on("zoomstart", () => { isZooming = true; });
   map.on("zoomend", () => { isZooming = false; });
 
@@ -305,6 +307,8 @@
   }
 
   function activate(index) {
+    clearTimeout(popupResetTimer);
+    cancelAnimationFrame(mapResetFrame);
     map.off("zoomend", fitAllPlaces);
     cards.forEach((card) => card.classList.remove("active"));
     cards[index].classList.add("active");
@@ -476,18 +480,37 @@
     }
   }
 
+  function resetMapView() {
+    cancelAnimationFrame(mapResetFrame);
+    // Let Leaflet start any zoom already queued for the next animation frame.
+    mapResetFrame = requestAnimationFrame(() => {
+      map.stop();
+      map.off("zoomend", fitAllPlaces);
+      if (isZooming) {
+        map.once("zoomend", fitAllPlaces);
+      } else {
+        fitAllPlaces();
+      }
+    });
+  }
+
   function showAllPlaces() {
-    map.stop();
     map.closePopup();
+    clearTimeout(popupResetTimer);
     cards.forEach((card) => card.classList.remove("active"));
     markers.forEach((marker) => marker.getElement()?.classList.remove("active"));
-    map.off("zoomend", fitAllPlaces);
-    if (isZooming) {
-      map.once("zoomend", fitAllPlaces);
-    } else {
-      fitAllPlaces();
-    }
+    resetMapView();
   }
+
+  map.on("popupclose", () => {
+    clearTimeout(popupResetTimer);
+    popupResetTimer = setTimeout(resetMapView, 0);
+  });
+  map.on("popupopen", () => {
+    clearTimeout(popupResetTimer);
+    cancelAnimationFrame(mapResetFrame);
+    map.off("zoomend", fitAllPlaces);
+  });
 
   document.querySelector("#count").addEventListener("click", showAllPlaces);
   showAllPlaces();
